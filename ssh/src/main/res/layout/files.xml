@@ -1,0 +1,82 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:importantForAutofill="noExcludeDescendants" android:focusableInTouchMode="true">
+    <LinearLayout android:id="@+id/files_header" style="@style/FileBar" android:paddingHorizontal="4dp">
+        <Button android:id="@+id/to_terminal" style="@style/FileAction" android:text="@string/to_terminal"/>
+        <TextView android:id="@+id/files_server" style="@style/Line"
+            android:layout_width="0dp" android:layout_weight="1" android:gravity="center"
+            android:fontFamily="monospace" android:textStyle="bold" android:textColor="#F4F9FB"/>
+        <Button android:id="@+id/transfer" style="@style/FileAction" android:text="@string/upload"/>
+        <Button android:id="@+id/more" style="@style/FileAction" android:text="@string/more"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/path_box" style="@style/FileBar" android:background="@drawable/panel"
+        android:layout_marginHorizontal="10dp" android:paddingHorizontal="4dp">
+        <EditText android:id="@+id/path" style="@style/FileInput" android:hint="@string/path_hint"
+            android:fontFamily="monospace" android:selectAllOnFocus="true" android:textDirection="ltr"/>
+        <Button android:id="@+id/open_path" style="@style/FileAction" android:text="@string/open_path"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="5dp" android:max="1000"
+        android:layout_marginHorizontal="12dp" android:visibility="invisible"/>
+    <LinearLayout android:id="@+id/transfer_bar" style="@style/FileBar" android:visibility="gone"
+        android:background="#21362E" android:paddingHorizontal="12dp">
+        <Button android:id="@+id/cancel_transfer" style="@style/FileAction" android:text="@string/stop_transfer"/>
+        <TextView android:id="@+id/transfer_status" style="@style/Line" android:layout_width="0dp"
+            android:layout_weight="1" android:textSize="13sp" android:textColor="#F4F9FB"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/directory" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout style="@style/FileBar" android:paddingHorizontal="6dp">
+            <Button android:id="@+id/up" style="@style/FileAction" android:text="@string/up"/>
+            <HorizontalScrollView android:id="@+id/trail" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content" android:scrollbars="none">
+                <LinearLayout android:id="@+id/crumbs" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:orientation="horizontal"/>
+            </HorizontalScrollView>
+        </LinearLayout>
+        <LinearLayout style="@style/FileBar" android:background="#142127" android:paddingHorizontal="6dp">
+            <EditText android:id="@+id/filter" style="@style/FileInput" android:hint="@string/filter_hint"/>
+            <TextView android:id="@+id/count" style="@style/Line" android:layout_width="wrap_content"
+                android:textSize="13sp"/>
+            <Button android:id="@+id/sort" style="@style/FileAction" android:text="@string/sort"/>
+        </LinearLayout>
+        <ListView android:id="@+id/entries" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:divider="#213037"
+            android:dividerHeight="1dp" android:saveEnabled="false"/>
+        <TextView android:id="@+id/empty" style="@style/Line" android:gravity="center"
+            android:visibility="gone" android:padding="20dp"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/preview" android:layout_width="match_parent" android:visibility="gone"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout android:id="@+id/preview_header" style="@style/FileBar" android:paddingHorizontal="6dp">
+            <Button android:id="@+id/to_list" style="@style/FileAction" android:text="@string/to_list"/>
+            <TextView android:id="@+id/preview_info" style="@style/Line" android:textSize="13sp"
+                android:layout_width="0dp" android:layout_weight="1" android:gravity="end" android:paddingHorizontal="8dp"/>
+            <Button android:id="@+id/tail" style="@style/FileAction" android:visibility="gone"
+                android:text="@string/to_tail"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/find_bar" style="@style/FileBar" android:background="#142127">
+            <EditText android:id="@+id/find" style="@style/FileInput" android:hint="@string/search_text"/>
+            <Button android:id="@+id/previous_match" style="@style/FileAction" android:text="@string/previous_match"/>
+            <Button android:id="@+id/next_match" style="@style/FileAction" android:text="@string/next_match"/>
+        </LinearLayout>
+        <ScrollView android:id="@+id/reader" android:layout_width="match_parent" android:layout_height="match_parent">
+            <TextView android:id="@+id/content" style="@style/Line" android:padding="14dp"
+                android:textIsSelectable="true" android:fontFamily="monospace" android:textColor="#F4F9FB"
+                android:breakStrategy="simple" android:hyphenationFrequency="none"
+                android:textSize="14sp" android:saveEnabled="false"/>
+        </ScrollView>
+        <dev.utsvpn.android.ZoomImageView android:id="@+id/image" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"
+            android:scaleType="matrix" android:contentDescription="@string/page_image"/>
+        <LinearLayout android:id="@+id/document_bar" style="@style/FileBar" android:visibility="gone"
+            android:background="#142127" android:paddingHorizontal="6dp">
+            <Button android:id="@+id/previous_page" style="@style/FileAction" android:text="@string/previous_page"/>
+            <Button android:id="@+id/page_number" style="@style/FileAction" android:layout_width="0dp"
+                android:layout_weight="1" android:contentDescription="@string/jump_page"/>
+            <Button android:id="@+id/next_page" style="@style/FileAction" android:text="@string/next_page"/>
+            <Button android:id="@+id/expand" style="@style/FileAction" android:text="@string/expand"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

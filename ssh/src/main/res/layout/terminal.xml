@@ -1,0 +1,42 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <Button android:id="@+id/home" android:text="@string/home"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/heading" style="@style/Line" android:layout_width="0dp"
+            android:layout_weight="1" android:gravity="center" android:textSize="14sp"/>
+        <Button android:id="@+id/files" android:text="@string/files" android:visibility="gone"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/end" android:text="@string/disconnect" android:textColor="#FFAF9F"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <dev.utsvpn.android.GhosttyView android:layout_marginHorizontal="5dp" android:id="@+id/console" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1"
+        android:importantForAutofill="noExcludeDescendants" android:saveEnabled="false"/>
+    <LinearLayout android:id="@+id/keyboard" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" android:background="#142127">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <Button android:id="@+id/history" android:text="@string/history" android:textSize="13sp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <HorizontalScrollView android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:scrollbars="none">
+                <LinearLayout android:id="@+id/choices" android:orientation="horizontal"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </HorizontalScrollView>
+            <Button android:id="@+id/latest" android:text="@string/latest" android:textSize="13sp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <HorizontalScrollView android:layout_width="match_parent" android:background="#1C2A32"
+            android:layout_height="wrap_content" android:scrollbars="none">
+            <LinearLayout android:id="@+id/keys" android:orientation="horizontal"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </HorizontalScrollView>
+    </LinearLayout>
+    <TextView android:id="@+id/reason" style="@style/Line" android:padding="12dp"
+        android:textColor="#FFCD94" android:visibility="gone"/>
+    <Button android:id="@+id/retry" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/retry" android:visibility="gone"/>
+</LinearLayout>

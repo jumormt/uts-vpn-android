@@ -1,0 +1,50 @@
+<resources>
+    <style name="TerminalTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0D141A</item>
+        <item name="android:colorAccent">#BDF685</item>
+        <item name="android:navigationBarColor">#0D141A</item>
+        <item name="android:statusBarColor">#0D141A</item>
+        <item name="android:buttonStyle">@style/ToolbarAction</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="ToolbarAction" parent="android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">#BDF685</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+    <style name="Line">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#A9BEC8</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+    <style name="FileAction">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingHorizontal">10dp</item>
+    </style>
+    <style name="FileBar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="FileInput">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:inputType">textNoSuggestions</item>
+        <item name="android:imeOptions">actionGo|flagNoPersonalizedLearning|flagNoExtractUi</item>
+        <item name="android:saveEnabled">false</item>
+        <item name="android:textColor">#F4F9FB</item>
+        <item name="android:textColorHint">#93A9B2</item>
+        <item name="android:background">@null</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>
